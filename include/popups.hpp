@@ -11,8 +11,6 @@ public:
 
     CloseEvent getListenForClose();
 
-    void close();
-
 protected:
     svg::Parser m_parser;
     svg::Renderer m_renderer;
@@ -27,5 +25,7 @@ protected:
     void onStrokeToggle(CCObject*);
     void onSlider(CCObject*);
     void onQualityInput(CCObject*);
+    void onQualityFocusChange(CCObject*,geode::TextInput::FocusState const&);
     void onLayerInput(CCObject*);
+    void onLayerFocusChange(CCObject*,geode::TextInput::FocusState const&);
 };

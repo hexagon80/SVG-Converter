@@ -1,4 +1,5 @@
 #include <Geode/Geode.hpp>
+#include <asp/fs.hpp>
 #include <Geode/modify/LevelEditorLayer.hpp>
 #include <svg.hpp>
 #include <popups.hpp>
@@ -71,7 +72,7 @@ public:
                 file::PickMode::OpenFile,
                 options
         ),
-        [this](Result<std::optional<std::filesystem::path>> result) {
+        [this](Result<std::optional<asp::fs::Path>> result) {
             m_fields->isPickerActive = false;
             if (result.isOk()) {
                 auto opt = result.unwrap();
@@ -93,7 +94,7 @@ public:
         });
     }
 
-    void onImportPopup(std::filesystem::path file){
+    void onImportPopup(asp::fs::Path file){
         if (m_fields->isPopUpActive) return;
 
         Parser p;
@@ -138,7 +139,7 @@ public:
         });
     }
 
-    void onError(gd::string text) {
+    void onError(std::string text) {
         CleanFields();
         auto notification = Notification::create(text, NotificationIcon::Error, 1.f);
         if (!notification) return;
@@ -155,16 +156,16 @@ public:
 
         auto popup = typeinfo_cast<ImportPopup*>(btn->getParent()->getParent());
         if (!popup) {
-            log::warn ("error casting!"); 
+            log::warn("error casting!"); 
             return;
         }
 
         Parser parser = popup->getSettings().first;
         Renderer renderer = popup->getSettings().second;
 
-        m_fields->placeLayer = renderer.config.Layer;
+        m_fields->placeLayer = renderer.config.layer;
 
-        popup->close();
+        popup->onClose(nullptr); // thanks geode
 
         m_fields->isPopUpActive = false;
 
@@ -177,7 +178,7 @@ public:
                 {
                     auto res = parser.Parse();
                     if (res.isErr())
-                        return Err(gd::string(res.unwrapErr()));
+                        return Err(std::string(res.unwrapErr()));
 
                     renderer.svg = res.unwrap();
 
@@ -228,7 +229,7 @@ public:
                 m_fields->ObjsPlaced = CCArray::create();
                 m_fields->ObjsPlaced->retain();
 
-                auto bar = ProgressBar::create(ProgressBarStyle::Slider);
+                auto bar = ProgressBar::create(ProgressBar::Style::Slider);
                 if (bar) {
                     bar->setZOrder(101);
                     bar->setPosition({280.f, 120.f});

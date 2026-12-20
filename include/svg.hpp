@@ -2,6 +2,7 @@
 
 #include <Geode/Geode.hpp>
 #include <correct.hpp>
+#include <asp/fs.hpp>
 
 using BoostPoint = boost::geometry::model::d2::point_xy<double>;
 using BoostRing = boost::geometry::model::ring<BoostPoint>;
@@ -56,7 +57,7 @@ struct ParseOptions {
 };
 
 struct Parser {
-    std::filesystem::path file;
+    asp::fs::Path file;
     ParseOptions config;
 
     geode::Result<SVG> Parse();
@@ -64,7 +65,7 @@ struct Parser {
 
 struct RenderOptions {
     float quality;
-    short Layer;
+    short layer;
     cocos2d::CCPoint position = {0.f, 0.f};
 };
 

@@ -13,7 +13,7 @@ void Path::simplify(float threshold){
 
 geode::Result<SVG> Parser::Parse(){
     NSVGimage* image = nsvgParseFromFile(
-        string::pathToString(file).c_str(),
+	file.string().c_str(),
         "px",
         96.0f
     );

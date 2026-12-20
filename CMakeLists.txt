@@ -15,6 +15,15 @@ set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 
 project(SVGConverter VERSION 0.1.0)
 
+if (WIN32)
+    set(CMAKE_CXX_FLAGS_DEBUG
+        "${CMAKE_CXX_FLAGS_DEBUG} -D_ITERATOR_DEBUG_LEVEL=0"
+        CACHE STRING "Debug compiler flags" FORCE
+    )
+
+    add_compile_definitions(_ITERATOR_DEBUG_LEVEL=0)
+endif()
+
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cpp)
 
 add_library(${PROJECT_NAME} SHARED ${SOURCES})
@@ -38,14 +47,15 @@ CPMAddPackage(
         "BOOST_INCLUDE_LIBRARIES geometry"
 )
 
-target_include_directories(${PROJECT_NAME} PRIVATE
-    $ENV{GEODE_SDK}/include
-    ${CMAKE_CURRENT_SOURCE_DIR}/include
-    ${CMAKE_CURRENT_SOURCE_DIR}/third-party/agg/include
-    ${CMAKE_CURRENT_SOURCE_DIR}/third-party/mapbox
-    ${CMAKE_CURRENT_SOURCE_DIR}/third-party/nanosvg
-    ${CMAKE_CURRENT_SOURCE_DIR}/third-party/boost
+target_include_directories(${PROJECT_NAME}
+    PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/include"
+        "${CMAKE_CURRENT_SOURCE_DIR}/third-party/nanosvg"
+        "${CMAKE_CURRENT_SOURCE_DIR}/third-party/agg/include"
+        "${CMAKE_CURRENT_SOURCE_DIR}/third-party/mapbox"
+        "${CMAKE_CURRENT_SOURCE_DIR}/third-party/boost"
 )
+
 
 target_link_libraries(${PROJECT_NAME} Boost::geometry)
 
