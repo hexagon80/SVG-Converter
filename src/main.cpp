@@ -3,6 +3,7 @@
 #include <Geode/modify/LevelEditorLayer.hpp>
 #include <svg.hpp>
 #include <popups.hpp>
+#include <alphalaneous.editortab_api/API.hpp>
 
 // TODO: Add drag & drop api implementation
 
@@ -54,6 +55,22 @@ public:
                 }
             }
         );
+
+	if (!Mod::get()->getSettingValue<bool>("button")) return true;
+
+	auto editMode = alpha::editor_tabs::getMode(alpha::editor_tabs::Edit);
+
+	auto btn = alpha::editor_tabs::createEditButton(
+	    CCSprite::create("Btn_icon_svg.png"_spr),
+	    1,
+	    [this] (CCMenuItemSpriteExtra*) {
+		onPickFile();
+	    }
+	);
+
+	auto editTab = editMode->getTab("edit");
+	editTab->getNode()->addItem(btn);
+
         return true;
     }
 
