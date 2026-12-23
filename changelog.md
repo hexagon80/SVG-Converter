@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-beta.6
+
+- ported to android
+- added a optional button, made for mobile
+- this requires alpha's editor tab API
+- default speed generation is higher, 1500
+
 ## 0.1.0-beta.5
 
 - fixed holes ignored

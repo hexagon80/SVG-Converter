@@ -29,7 +29,8 @@ Mod by Hexagon80
 * **nanosvg** — parsing library
 * [Allium mod](mod:alk.allium) — reference for geometry, and big motivation for the proyect
 * **earcut.hpp** — triangulation library
+* [Editor Tab](mod:alphalaneous.editortab_api) - used for button in mobile
 
-Logo taken from: [svgrepo](https://www.svgrepo.com/svg/374110/svg)
+Logo (and button sprite) taken from: [svgrepo](https://www.svgrepo.com/svg/374110/svg)
 Copyright (c) vscode-icons
 Licensed under the **MIT License**

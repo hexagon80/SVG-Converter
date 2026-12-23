@@ -67,6 +67,10 @@ public:
 		onPickFile();
 	    }
 	);
+	
+	if (!btn) return false;
+
+	btn->setID("svg-btn"_spr);
 
 	auto editTab = editMode->getTab("edit");
 	editTab->getNode()->addItem(btn);

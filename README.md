@@ -15,6 +15,7 @@ Special credit for Allium mod, the main reference for geometry functions that yo
 ## Copyright notice
 
 * [Geode SDK: BSL 1.0](https://github.com/geode-sdk/geode/blob/main/LICENSE.txt)
+* [Editor Tab API by Alphalaneous](https://github.com/Alphalaneous/EditorTab-API)
 * [Allium: BSL 1.0](https://github.com/altalk23/Allium/blob/main/LICENSE.txt)
 * [Nanosvg: zlib License](https://github.com/memononen/nanosvg/blob/master/LICENSE.txt)
 * [earcut.hpp: ISC License](https://github.com/mapbox/earcut/blob/main/LICENSE)
