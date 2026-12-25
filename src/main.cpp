@@ -16,7 +16,7 @@ public:
         ListenerHandle importPopupListener;
         ListenerHandle errorPopupListener;
 
-        async::TaskHolder<geode::Result<RenderResult>> asyncListener; // importing async
+        async::TaskHolder<Result<RenderResult>> asyncListener; // importing async
 
         bool isPopUpActive = false;
         bool isPickerActive = false;
@@ -79,7 +79,8 @@ public:
     }
 
     void onPickFile(){
-        if (m_fields->isPickerActive || m_fields->isPopUpActive) return;
+        if (m_fields->isPickerActive || m_fields->isPopUpActive ||
+		CCDirector::get()->getIsTransitioning()) return;
 
         m_fields->isPickerActive = true;
 
@@ -88,13 +89,36 @@ public:
             {  { "SVG Files", { "*.svg", ".SVG" }} }
         };
 
-        async::spawn(
+	/*
+	 * The popup avoids any interact with the game
+	 * while file::pick is up, since if they exit
+	 * the editor the file pick is still up and bad stuff
+	 * On Linux you can basically freely use the UI
+	 * with this running
+	 * On Win it's really hard but you also can 
+	 * (and it's impossible to close the picker)
+	 * If you try hard enough maybe you can cause
+	 * the keybind that's also why the check earlier
+	*/
+	FLAlertLayer* block = FLAlertLayer::create(
+			"",
+			"",
+			"");
+	if (!block) return;
+
+	block->show();
+
+	block->setVisible(false);
+
+	async::spawn(
             file::pick(
                 file::PickMode::OpenFile,
                 options
         ),
-        [this](Result<std::optional<asp::fs::Path>> result) {
+        [this, block](Result<std::optional<asp::fs::Path>> result) {
             m_fields->isPickerActive = false;
+	    block->removeFromParent();
+
             if (result.isOk()) {
                 auto opt = result.unwrap();
                 if (opt) {
@@ -113,6 +137,7 @@ public:
                 return;
             }
         });
+	
     }
 
     void onImportPopup(asp::fs::Path file){
